@@ -233,6 +233,9 @@ main {flex:1;min-width:0}
 function toggleMenu() {
   document.getElementById('sidebar').classList.toggle('open');
 }
+
+let turnstileWidgetId = null;
+
 function openPage(name) {
   document.getElementById('pageTitle').textContent = name;
 
@@ -250,7 +253,7 @@ function openPage(name) {
   } else if (name !== 'Dashboard') {
     alert('Modul ' + name + ' akan kita bangun pada tahap berikutnya.');
   }
-}let turnstileWidgetId = null;
+}
 
 function loadTurnstile() {
   const container = document.getElementById('turnstile-container');
@@ -260,7 +263,6 @@ function loadTurnstile() {
 
   if (!window.turnstile) {
     status.textContent = 'Memuat layanan keamanan...';
-
     setTimeout(loadTurnstile, 1000);
     return;
   }
@@ -292,17 +294,9 @@ function loadTurnstile() {
     console.error(error);
   }
 }
-  document.getElementById('pageTitle').textContent = name;
-  document.querySelectorAll('.nav').forEach(item => {
-    item.classList.toggle('active',item.dataset.page === name);
-  });
-  document.getElementById('sidebar').classList.remove('open');
-  if(name !== 'Dashboard') {
-    alert('Modul ' + name + ' akan kita bangun pada tahap berikutnya.');
-  }
-}
+
 document.querySelectorAll('.nav').forEach(item => {
-  item.addEventListener('click',() => openPage(item.dataset.page));
+  item.addEventListener('click', () => openPage(item.dataset.page));
 });
 </script>
 </body>
