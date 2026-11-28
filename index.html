@@ -127,6 +127,9 @@ main {flex:1;min-width:0}
   <a class="nav" data-page="Bahan Ajar"><span>📚</span>Bahan Ajar</a>
   <a class="nav" data-page="Media Pembelajaran"><span>🎨</span>Media Pembelajaran</a>
 
+  <a class="nav" data-page="Asisten AI">
+  <span>🤖</span>Asisten AI
+</a>
   <div class="menu-label">PENGELOLAAN</div>
   <a class="nav" data-page="Evaluasi"><span>📊</span>Evaluasi Pembelajaran</a>
   <a class="nav" data-page="Administrasi"><span>🗂️</span>Administrasi Guru</a>
@@ -231,6 +234,64 @@ function toggleMenu() {
   document.getElementById('sidebar').classList.toggle('open');
 }
 function openPage(name) {
+  document.getElementById('pageTitle').textContent = name;
+
+  document.querySelectorAll('.nav').forEach(item => {
+    item.classList.toggle('active', item.dataset.page === name);
+  });
+
+  document.getElementById('sidebar').classList.remove('open');
+
+  const workspace = document.getElementById('aiWorkspace');
+  workspace.style.display = name === 'Asisten AI' ? 'block' : 'none';
+
+  if (name === 'Asisten AI') {
+    loadTurnstile();
+  } else if (name !== 'Dashboard') {
+    alert('Modul ' + name + ' akan kita bangun pada tahap berikutnya.');
+  }
+}let turnstileWidgetId = null;
+
+function loadTurnstile() {
+  const container = document.getElementById('turnstile-container');
+  const status = document.getElementById('turnstileStatus');
+
+  if (turnstileWidgetId !== null) return;
+
+  if (!window.turnstile) {
+    status.textContent = 'Memuat layanan keamanan...';
+
+    setTimeout(loadTurnstile, 1000);
+    return;
+  }
+
+  try {
+    turnstileWidgetId = window.turnstile.render(container, {
+      sitekey: '0x4AAAAAAGW9epiJjm4nm-S3',
+
+      callback: function(token) {
+        status.textContent = 'Verifikasi keamanan berhasil.';
+        status.style.color = '#16a36a';
+      },
+
+      'expired-callback': function() {
+        status.textContent = 'Token kedaluwarsa. Silakan verifikasi kembali.';
+        status.style.color = '#dc2626';
+      },
+
+      'error-callback': function() {
+        status.textContent = 'Verifikasi gagal. Silakan coba kembali.';
+        status.style.color = '#dc2626';
+        return true;
+      }
+    });
+
+    status.textContent = 'Silakan selesaikan verifikasi keamanan.';
+  } catch (error) {
+    status.textContent = 'Widget keamanan gagal dimuat.';
+    console.error(error);
+  }
+}
   document.getElementById('pageTitle').textContent = name;
   document.querySelectorAll('.nav').forEach(item => {
     item.classList.toggle('active',item.dataset.page === name);
