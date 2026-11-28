@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cahaya EduAI - Asisten Cerdas Guru</title>
+<style>
+:root {
+  --navy:#142b50;
+  --blue:#2563eb;
+  --bg:#f4f7fc;
+  --text:#1e293b;
+  --muted:#64748b;
+  --white:#fff;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  font-family:Inter,Arial,sans-serif;
+  background:var(--bg);color:var(--text);
+}
+.layout {display:flex;min-height:100vh}
+.sidebar {
+  width:255px;background:var(--navy);color:white;
+  padding:25px 17px;flex-shrink:0;
+}
+.brand {display:flex;align-items:center;gap:12px;margin-bottom:38px;padding:0 8px}
+.brand-icon {
+  background:#3478ef;width:42px;height:42px;border-radius:12px;
+  display:grid;place-items:center;font-size:23px;
+}
+.brand h2 {font-size:19px}
+.brand small {font-size:11px;color:#b9c9e2}
+.menu-label {font-size:10px;color:#91a7c5;margin:22px 10px 10px;letter-spacing:1.5px}
+.nav {
+  display:flex;align-items:center;gap:12px;padding:12px;
+  border-radius:9px;color:#c7d4e8;text-decoration:none;
+  font-size:13px;margin-bottom:5px;cursor:pointer;
+}
+.nav:hover,.nav.active {background:#29466f;color:white}
+.nav span:first-child {font-size:17px;width:22px}
+.sidebar-footer {
+  margin-top:45px;padding:15px;border-top:1px solid #355071;
+  font-size:11px;color:#b9c9e2;line-height:1.7;
+}
+main {flex:1;min-width:0}
+.topbar {
+  background:white;padding:18px 30px;border-bottom:1px solid #e8edf5;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.topbar strong {font-size:14px}
+.profile {font-size:12px;color:var(--muted)}
+.content {max-width:1200px;margin:auto;padding:32px}
+.welcome {
+  background:linear-gradient(115deg,#173c70,#3478df);
+  border-radius:17px;padding:30px;color:white;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;overflow:hidden;
+}
+.welcome h1 {font-size:25px;margin-bottom:10px}
+.welcome p {font-size:13px;color:#e1ebff;line-height:1.7}
+.welcome-icon {font-size:75px;opacity:.85}
+.section-title {font-size:17px;margin:30px 0 15px}
+.section-desc {font-size:12px;color:var(--muted);margin-top:-8px;margin-bottom:17px}
+.stats {display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px}
+.stat,.feature {
+  background:white;border:1px solid #e8edf5;border-radius:13px;padding:18px;
+}
+.stat small {color:var(--muted);font-size:12px}
+.stat strong {display:block;font-size:23px;margin-top:8px}
+.features {display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.feature {cursor:pointer;transition:.2s}
+.feature:hover {transform:translateY(-3px);border-color:#93b4f5}
+.feature-icon {
+  width:43px;height:43px;border-radius:12px;display:grid;
+  place-items:center;font-size:21px;margin-bottom:15px;
+}
+.feature h3 {font-size:14px;margin-bottom:7px}
+.feature p {font-size:11px;color:var(--muted);line-height:1.6}
+.feature .arrow {color:var(--blue);font-size:12px;margin-top:15px}
+.blue {background:#eaf1ff}
+.green {background:#e6f8ef}
+.orange {background:#fff2df}
+.purple {background:#f1eaff}
+.pink {background:#ffeaf1}
+.cyan {background:#e4f7fb}
+.notice {
+  margin-top:25px;background:#eaf1ff;padding:16px;
+  border-radius:11px;color:#244b84;font-size:12px;line-height:1.7;
+}
+.mobile-menu {display:none;background:none;border:0;font-size:23px;cursor:pointer}
+@media(max-width:850px) {
+  .sidebar {width:215px}
+  .features {grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px) {
+  .sidebar {display:none;position:fixed;z-index:10;top:0;bottom:0;left:0}
+  .sidebar.open {display:block}
+  .mobile-menu {display:block}
+  .topbar {padding:15px}
+  .content {padding:18px}
+  .welcome {padding:23px}
+  .welcome h1 {font-size:21px}
+  .welcome-icon {font-size:45px}
+  .stats {grid-template-columns:1fr 1fr}
+  .features {grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-icon">🎓</div>
+    <div><h2>Cahaya EduAI</h2><small>Smart Teacher Assistant</small></div>
+  </div>
+
+  <div class="menu-label">MENU UTAMA</div>
+  <a class="nav active" data-page="Dashboard"><span>▦</span>Dashboard</a>
+  <a class="nav" data-page="RPP & Modul Ajar"><span>📖</span>RPP & Modul Ajar</a>
+  <a class="nav" data-page="Generator Asesmen"><span>📝</span>Generator Asesmen</a>
+  <a class="nav" data-page="LKPD"><span>📋</span>Generator LKPD</a>
+  <a class="nav" data-page="Bahan Ajar"><span>📚</span>Bahan Ajar</a>
+  <a class="nav" data-page="Media Pembelajaran"><span>🎨</span>Media Pembelajaran</a>
+
+  <div class="menu-label">PENGELOLAAN</div>
+  <a class="nav" data-page="Evaluasi"><span>📊</span>Evaluasi Pembelajaran</a>
+  <a class="nav" data-page="Administrasi"><span>🗂️</span>Administrasi Guru</a>
+  <a class="nav" data-page="Riwayat"><span>🕘</span>Riwayat Dokumen</a>
+
+  <div class="sidebar-footer">
+    <strong>SCI - SMPIT Cahaya Ilmu</strong><br>
+    Powered by Gemini AI<br>
+    Versi 1.0
+  </div>
+</aside>
+
+<main>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+      <strong id="pageTitle">Dashboard</strong>
+    </div>
+    <div class="profile">👤 Guru | Cahaya EduAI</div>
+  </header>
+
+  <div class="content">
+    <section class="welcome">
+      <div>
+        <h1>Selamat Datang di Cahaya EduAI! 👋</h1>
+        <p>Asisten cerdas untuk membantu guru merancang pembelajaran,<br>
+        membuat asesmen, dan mengembangkan kreativitas mengajar.</p>
+      </div>
+      <div class="welcome-icon">🚀</div>
+    </section>
+
+    <div class="stats">
+      <div class="stat"><small>🤖 Mesin AI</small><strong>Gemini</strong></div>
+      <div class="stat"><small>📚 Modul Tersedia</small><strong>8 Modul</strong></div>
+      <div class="stat"><small>✨ Status Aplikasi</small><strong style="color:#16a36a;font-size:17px">Tahap Pengembangan</strong></div>
+    </div>
+
+    <h2 class="section-title">Pusat Perangkat Pembelajaran</h2>
+    <p class="section-desc">Pilih fitur yang ingin Anda gunakan.</p>
+
+    <section class="features">
+      <div class="feature" onclick="openPage('RPP & Modul Ajar')">
+        <div class="feature-icon blue">📖</div>
+        <h3>RPP & Modul Ajar</h3>
+        <p>Buat perencanaan pembelajaran sesuai kurikulum dan kebutuhan kelas.</p>
+        <div class="arrow">Buka modul →</div>
+      </div>
+      <div class="feature" onclick="openPage('Generator Asesmen')">
+        <div class="feature-icon green">📝</div>
+        <h3>Generator Asesmen</h3>
+        <p>Buat kisi-kisi, soal pilihan ganda, esai, dan kunci jawaban.</p>
+        <div class="arrow">Buka modul →</div>
+      </div>
+      <div class="feature" onclick="openPage('LKPD')">
+        <div class="feature-icon orange">📋</div>
+        <h3>Generator LKPD</h3>
+        <p>Susun lembar kerja dan aktivitas pembelajaran interaktif.</p>
+        <div class="arrow">Buka modul →</div>
+      </div>
+      <div class="feature" onclick="openPage('Bahan Ajar')">
+        <div class="feature-icon purple">📚</div>
+        <h3>Bahan Ajar</h3>
+        <p>Buat materi, rangkuman, dan sumber belajar untuk murid.</p>
+        <div class="arrow">Buka modul →</div>
+      </div>
+      <div class="feature" onclick="openPage('Media Pembelajaran')">
+        <div class="feature-icon pink">🎨</div>
+        <h3>Media Pembelajaran</h3>
+        <p>Rancang ide video, presentasi, infografis, dan permainan edukatif.</p>
+        <div class="arrow">Buka modul →</div>
+      </div>
+      <div class="feature" onclick="openPage('Evaluasi')">
+        <div class="feature-icon cyan">📊</div>
+        <h3>Evaluasi Pembelajaran</h3>
+        <p>Analisis hasil belajar dan perkembangan peserta didik.</p>
+        <div class="arrow">Buka modul →</div>
+      </div>
+    </section>
+
+    <div class="notice">
+      💡 <strong>Catatan:</strong> Cahaya EduAI sedang dalam tahap pengembangan.
+      Fitur AI akan diaktifkan secara bertahap setelah backend Gemini terhubung.
+    </div>
+  </div>
+</main>
+</div>
+
+<script>
+function toggleMenu() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+function openPage(name) {
+  document.getElementById('pageTitle').textContent = name;
+  document.querySelectorAll('.nav').forEach(item => {
+    item.classList.toggle('active',item.dataset.page === name);
+  });
+  document.getElementById('sidebar').classList.remove('open');
+  if(name !== 'Dashboard') {
+    alert('Modul ' + name + ' akan kita bangun pada tahap berikutnya.');
+  }
+}
+document.querySelectorAll('.nav').forEach(item => {
+  item.addEventListener('click',() => openPage(item.dataset.page));
+});
+</script>
+</body>
+</html>
